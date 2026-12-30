@@ -7,6 +7,13 @@
   Assistant with its current call.** The former one logs a warning and stops
   working in Home Assistant 2027.8.
 
+### Fixed
+- **A group of shades with "Invert the position" no longer runs backwards.**
+  Open sent the group down and close sent it up when every member had the
+  option, while each shade on its own went the right way. The option only
+  mirrors the positions the board reports, not the commands: groups now follow
+  the same rule as single shades, and only awnings open downwards (#7).
+
 ## 4.5.0
 
 ### Changed
