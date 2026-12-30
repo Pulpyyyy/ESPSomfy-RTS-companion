@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 4.5.1
 
 ### Changed
 - **Shades, groups and remotes deleted on the board are removed from Home
@@ -13,6 +13,7 @@
   option, while each shade on its own went the right way. The option only
   mirrors the positions the board reports, not the commands: groups now follow
   the same rule as single shades, and only awnings open downwards (#7).
+  If you swapped open and close somewhere to work around this, undo it.
 
 ## 4.5.0
 
