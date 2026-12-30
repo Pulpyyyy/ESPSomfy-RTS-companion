@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 4.5.1
 
 ### Changed
 - **Shades, groups and remotes deleted on the board are removed from Home
