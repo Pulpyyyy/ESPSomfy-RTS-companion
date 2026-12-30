@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- **Shades, groups and remotes deleted on the board are removed from Home
+  Assistant with its current call.** The former one logs a warning and stops
+  working in Home Assistant 2027.8.
+
 ## 4.5.0
 
 ### Changed

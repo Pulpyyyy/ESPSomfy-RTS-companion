@@ -5,3 +5,7 @@ pytest-homeassistant-custom-component
 # Runtime requirements of the integration itself (mirrors manifest.json);
 # Home Assistant installs these from the manifest, pytest does not.
 aiofiles>=24.1.0,<26.0
+# The harness patches a function that habluetooth 10 no longer has, and does not
+# pin the library itself. Keep this on the version Home Assistant ships
+# (homeassistant/package_constraints.txt).
+habluetooth==7.1.2
