@@ -327,30 +327,26 @@ class ESPSomfyGroup(CoverGroup, ESPSomfyEntity):
         self._group_name = data.get("name", "")
         self._attr_device_class = CoverDeviceClass.SHADE
         self._linked_shade_ids = _linked_shade_ids(data) or []
-        self._flip_position = False
+        self._flip_commands = False
         self._process_individual = False
-        flipped = 0
-        notflipped = 0
-        # Only the REST payload carries the linked shade objects the flip
-        # detection needs; the websocket form only carries their ids.
+        awnings = 0
+        others = 0
+        # An awning opens on Down, everything else on Up, exactly as
+        # ESPSomfyShade does. flipPosition has no say here: the firmware only
+        # mirrors the positions it reports, never the commands.
+        # Only the REST payload carries the linked shade objects this needs;
+        # the websocket form only carries their ids.
         for linked_shade in data.get("linkedShades", []):
             if not isinstance(linked_shade, Mapping):
                 continue
-            if (
-                "shadeType" in linked_shade
-                and int(linked_shade["shadeType"]) == 3
-                or (
-                    "flipPosition" in linked_shade
-                    and bool(linked_shade["flipPosition"]) is True
-                )
-            ):
-                flipped = flipped + 1
+            if int(linked_shade.get("shadeType", 0)) == 3:
+                awnings += 1
             else:
-                notflipped = notflipped + 1
+                others += 1
         uuid = f"{controller.unique_id}_group{self._group_id}"
-        if flipped > 0 and notflipped == 0:
-            self._flip_position = True
-        elif flipped > 0 and notflipped > 0:
+        if awnings > 0 and others == 0:
+            self._flip_commands = True
+        elif awnings > 0 and others > 0:
             self._process_individual = True
         entities = er.async_get(hass)
         shade_ids: list[str] = []
@@ -502,7 +498,7 @@ class ESPSomfyGroup(CoverGroup, ESPSomfyEntity):
         """Open the cover."""
         if self._process_individual:
             await super().async_open_cover(**kwargs)
-        elif self._flip_position:
+        elif self._flip_commands:
             await self._controller.api.close_group(self._group_id)
         else:
             await self._controller.api.open_group(self._group_id)
@@ -511,7 +507,7 @@ class ESPSomfyGroup(CoverGroup, ESPSomfyEntity):
         """Close cover."""
         if self._process_individual:
             await super().async_close_cover(**kwargs)
-        elif self._flip_position:
+        elif self._flip_commands:
             await self._controller.api.open_group(self._group_id)
         else:
             await self._controller.api.close_group(self._group_id)
