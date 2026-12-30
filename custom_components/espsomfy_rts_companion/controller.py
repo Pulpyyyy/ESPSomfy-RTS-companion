@@ -554,7 +554,7 @@ class ESPSomfyController(DataUpdateCoordinator):
             (DOMAIN, identifier), self.config_entry_id
         )
         if device is not None:
-            devices.async_update_device(device.id, remove_config_entry_id=self.config_entry_id)
+            devices.async_remove_device(device.id)
 
     @callback
     def _schedule_reload(self) -> None:

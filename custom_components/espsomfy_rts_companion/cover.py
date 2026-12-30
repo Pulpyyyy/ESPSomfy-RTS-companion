@@ -476,9 +476,7 @@ class ESPSomfyGroup(CoverGroup, ESPSomfyEntity):
         )
         # Removing the device takes the sun/wind entities of the group with it.
         if device is not None:
-            devices.async_update_device(
-                device.id, remove_config_entry_id=self._controller.config_entry_id
-            )
+            devices.async_remove_device(device.id)
 
     @property
     def available(self) -> bool:
