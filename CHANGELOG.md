@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Changed
+- **Shades, groups and remotes deleted on the board are removed from Home
+  Assistant with its current call.** The former one logs a warning and stops
+  working in Home Assistant 2027.8.
+
 ### Fixed
 - **A group of shades with "Invert the position" no longer runs backwards.**
   Open sent the group down and close sent it up when every member had the

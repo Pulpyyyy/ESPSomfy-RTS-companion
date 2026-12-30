@@ -227,7 +227,7 @@ def _async_remove_stale_devices(
     for device in dr.async_entries_for_config_entry(devices, entry.entry_id):
         ours = {i for d, i in device.identifiers if d == DOMAIN and i.startswith(prefixes)}
         if ours and not ours & known:
-            devices.async_update_device(device.id, remove_config_entry_id=entry.entry_id)
+            devices.async_remove_device(device.id)
 
 
 async def async_remove_config_entry_device(
